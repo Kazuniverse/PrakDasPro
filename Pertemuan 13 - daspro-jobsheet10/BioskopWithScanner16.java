@@ -1,6 +1,6 @@
 import java.util.Scanner;
 /**
- * BioskopWithScanner21
+ * BioskopWithScanner16
  */
 public class BioskopWithScanner16 {
 
