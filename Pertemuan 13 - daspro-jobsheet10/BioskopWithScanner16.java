@@ -1,69 +1,72 @@
 import java.util.Scanner;
-/**
- * BioskopWithScanner16
- */
+
 public class BioskopWithScanner16 {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        String[][] penonton = new String[4][2];
+        int menu;
 
-        int baris, kolom, barisSudah = -1, kolomSudah = -1;
-        String penonton [][] = new String [4][2];
+        do {
+            System.out.print("\nMenu:\n1. Input data penonton\n2. Tampilkan daftar penonton\n3. Exit\nMasukkan nomor menu: ");
+            menu = sc.nextInt();
+            sc.nextLine();
 
-        System.out.print("Menu : \n1. Input data penonton \n2. Tampilkan Daftar Penonton \n3. Exit\nMasukkan Nomor Menu : ");
-        int menu = sc.nextInt();
-
-        switch (menu) {
-            case 1:
-                do {
+            switch (menu) {
+                case 1:
                     System.out.println("INPUT DATA PENONTON");
-                    sc.nextLine();
-                    System.out.print("Masukkan Nama : ");
-                    String nama = sc.nextLine();
-                    System.out.print("Masukkan Baris : ");
-                    baris = sc.nextInt();
-                    System.out.print("Masukkan Kolom : ");
-                    kolom = sc.nextInt();
+                    String lanjut;
+                    do {
+                        System.out.print("Masukkan nama: ");
+                        String nama = sc.nextLine();
 
-                    while (barisSudah == baris && kolomSudah == kolom){
-                        System.out.println("kursi tersebut.\nSilahkan pilih kursi lain");
-                        System.out.print("Masukkan Baris : ");
-                        baris = sc.nextInt();
-                        System.out.print("Masukkan Kolom : ");
-                        kolom = sc.nextInt();
-                    }
+                        int baris;
+                        int kolom;
+                        while (true) {
+                            System.out.print("Masukkan baris (1-" + penonton.length + "): ");
+                            baris = sc.nextInt();
+                            System.out.print("Masukkan kolom (1-" + penonton[0].length + "): ");
+                            kolom = sc.nextInt();
+                            sc.nextLine();
 
-                    penonton [baris -1][kolom -1] = nama;
-                    barisSudah = baris;
-                    kolomSudah = kolom;
-
-                    System.out.print("Input penonton lainnya (y/n) : ");
-                    String next = sc.next();
-                    if (next.equalsIgnoreCase("n")){
-                        break;
-                    }
-
-                } while (true);
-                break;
-
-            case 2:
-                System.out.println("DAFTAR PENONTON");
-                for (int i = 0 ; i < penonton.length ; i++){
-                    for (int j = 0 ; j < 2 ; j++){
-                        if (penonton [i][j] == null){
-                            penonton [i][j] = "****";
+                            if (baris < 1 || baris > penonton.length
+                                    || kolom < 1 || kolom > penonton[0].length) {
+                                System.out.println("Nomor baris atau kolom tidak valid.");
+                            } else if (penonton[baris - 1][kolom - 1] != null) {
+                                System.out.println("Kursi tersebut sudah terisi. Silakan pilih kursi lain.");
+                            } else {
+                                break;
+                            }
                         }
+
+                        penonton[baris - 1][kolom - 1] = nama;
+                        System.out.print("Input penonton lainnya (y/n): ");
+                        lanjut = sc.nextLine();
+                    } while (lanjut.equalsIgnoreCase("y"));
+                    break;
+
+                case 2:
+                    System.out.println("DAFTAR PENONTON");
+                    for (int i = 0; i < penonton.length; i++) {
+                        String[] daftarBaris = new String[penonton[i].length];
+                        for (int j = 0; j < penonton[i].length; j++) {
+                            daftarBaris[j] = penonton[i][j] == null ? "****" : penonton[i][j];
+                        }
+                        System.out.println("Penonton dalam baris ke-" + (i + 1) + " : "
+                                + String.join(", ", daftarBaris));
                     }
-                    System.out.println("Penonton dalam baris ke-" + (i+1) + " : " + String.join(", ", penonton [i]));
-                }
-                break;
+                    break;
 
-            case 3:
-                System.out.println("Exiting...");
-                break;
+                case 3:
+                    System.out.println("Exiting...");
+                    break;
 
-            default:
-                System.out.println("Invalid menu option. Please try again.");
-        }
+                default:
+                    System.out.println("Pilihan menu tidak valid.");
+                    break;
+            }
+        } while (menu != 3);
+
+        sc.close();
     }
 }
